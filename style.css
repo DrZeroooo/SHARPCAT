@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10111b;
+    color: #ffffff;
+    padding: 30px;
+    font-size: 16px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    color: #5685ff;
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+.header p {
+    color: #a6a8c5;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+button {
+    background: linear-gradient(135deg, #3978ff, #8050e8);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    background: #202236;
+    border: 1px solid #383c59;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+}
+
+.computers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.computer-card {
+    background: #1b1d2d;
+    padding: 22px;
+    border: 1px solid #30334d;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.computer-card:hover {
+    border-color: #5685ff;
+    transform: translateY(-4px);
+}
+
+.computer-card h3 {
+    color: #6c9aff;
+    margin-bottom: 12px;
+}
+
+.computer-card p {
+    color: #c0c2d5;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+#computerDetails {
+    background: #1b1d2d;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+#computerForm {
+    max-width: 650px;
+    background: #1b1d2d;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#computerForm label {
+    display: block;
+    color: #c0c2d5;
+}
+
+.delete-button {
+    background: #c83d55;
+}
+
+@media (max-width: 900px) {
+    .computers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .computers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}

@@ -1,0 +1,515 @@
+/* ==========================================================
+   SHARPCAT — responsive.css
+   Адаптивність: великі екрани, планшети, смартфони
+   Підключається ОСТАННІМ, тому доповнює й за потреби
+   перевизначає правила з components.css та pages.css.
+
+   Точки зламу:
+   ≥ 1400px  великі екрани
+   ≤ 1100px  малі ноутбуки / великі планшети
+   ≤ 960px   планшети
+   ≤ 860px   мобільне меню
+   ≤ 640px   смартфони
+   ≤ 420px   малі смартфони
+   ========================================================== */
+
+
+/* ==========================================================
+   1. ВЕЛИКІ ЕКРАНИ
+   ========================================================== */
+
+@media (min-width: 1400px) {
+  :root {
+    --container-width: 1320px;
+    --container-padding: 2rem;
+  }
+
+  .hero-inner {
+    gap: var(--space-8);
+  }
+}
+
+
+/* ==========================================================
+   2. МАЛІ НОУТБУКИ ТА ВЕЛИКІ ПЛАНШЕТИ (до 1100px)
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  :root {
+    --container-padding: 1.5rem;
+  }
+
+  .nav-link {
+    padding-inline: 0.8rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+  }
+
+  .card,
+  .form,
+  .booking-summary,
+  .calculator {
+    padding: var(--space-5);
+  }
+
+  .pc-card-media {
+    margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-2);
+  }
+}
+
+
+/* ==========================================================
+   3. ПЛАНШЕТИ (до 960px)
+   Макети в одну колонку задано в pages.css
+   ========================================================== */
+
+@media (max-width: 960px) {
+  :root {
+    --section-padding: clamp(3rem, 2rem + 4vw, 4.5rem);
+  }
+
+  .section-head {
+    margin-bottom: var(--space-6);
+  }
+
+  .page-hero {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .hero-inner {
+    gap: var(--space-6);
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .info-blocks {
+    margin-top: var(--space-5);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .map-box,
+  .map-box iframe {
+    min-height: 300px;
+  }
+}
+
+
+/* ==========================================================
+   4. МОБІЛЬНЕ МЕНЮ (до 860px)
+   Базова поведінка меню описана в components.css:
+   тут лише покращуємо зручність на дотик
+   ========================================================== */
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  /* Панель меню прокручується, якщо екран низький */
+  .site-nav {
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nav-list {
+    gap: var(--space-2);
+  }
+
+  /* Великі зони натискання (мінімум 48px) */
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.75rem 1.1rem;
+    font-size: var(--fs-md);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .nav-link:hover {
+    border-color: var(--color-blue);
+  }
+
+  .nav-link.is-active {
+    border-color: var(--color-purple);
+  }
+
+  .nav-toggle {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+
+/* ==========================================================
+   5. СМАРТФОНИ (до 640px)
+   ========================================================== */
+
+@media (max-width: 640px) {
+  /* Дрібніша типографіка */
+  :root {
+    --container-padding: 1.125rem;
+    --fs-md: 1.0625rem;
+    --fs-lg: 1.25rem;
+    --space-7: 2.25rem;
+    --space-8: 3rem;
+  }
+
+  body {
+    background-attachment: scroll; /* fixed-фон гальмує мобільні браузери */
+  }
+
+  .logo-text {
+    font-size: var(--fs-md);
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Банер */
+  .hero {
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .hero-title {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-glow {
+    filter: blur(70px);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .stat,
+  .stat:nth-child(even) {
+    padding: var(--space-3);
+    text-align: center;
+    border-left-width: 1px;
+    border-top: 3px solid var(--color-blue);
+    border-radius: var(--radius-md);
+  }
+
+  .stat:nth-child(even) {
+    border-top-color: var(--color-purple);
+  }
+
+  .stat-value {
+    font-size: var(--fs-md);
+  }
+
+  .stat-label {
+    font-size: var(--fs-xs);
+  }
+
+  /* Кнопки */
+  .btn {
+    padding: 0.95rem 1.4rem;
+    white-space: normal;
+  }
+
+  .cta-box .btn,
+  .modal-actions .btn,
+  .form .btn[type="submit"] {
+    width: 100%;
+  }
+
+  /* Картки та сітки */
+  .grid,
+  .pc-grid {
+    gap: var(--space-4);
+  }
+
+  .card:hover,
+  .social-link:hover,
+  .btn:hover {
+    transform: none;
+  }
+
+  .cta-box {
+    padding: var(--space-7) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .spec-list li {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  /* Тарифи та таблиці */
+  .price-value {
+    font-size: var(--fs-xl);
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .price-table {
+    min-width: 520px;
+  }
+
+  .service-item {
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .pc-toolbar {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--container-padding) * -1);
+    padding-inline: var(--container-padding);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pc-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+  }
+
+  /* Форми: 16px у полях запобігає автозуму в iOS Safari */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+    min-height: 48px;
+  }
+
+  .form {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .pc-picker {
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    gap: var(--space-2);
+  }
+
+  .pc-option-label {
+    min-height: 56px;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .time-slot-label {
+    padding-block: 0.65rem;
+  }
+
+  .booking-summary {
+    padding: var(--space-4);
+  }
+
+  /* Модальне вікно у вигляді нижньої панелі */
+  .modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog {
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    transform: translateY(40px);
+  }
+
+  .modal.is-open .modal-dialog {
+    transform: translateY(0);
+  }
+
+  /* Контакти */
+  .contact-item {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .contact-value {
+    font-size: var(--fs-base);
+    overflow-wrap: anywhere;
+  }
+
+  .map-box,
+  .map-box iframe {
+    min-height: 260px;
+  }
+
+  /* About */
+  .equipment-item {
+    padding: var(--space-4);
+  }
+
+  /* Футер */
+  .site-footer {
+    margin-top: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .footer-text {
+    max-width: none;
+  }
+}
+
+
+/* ==========================================================
+   6. МАЛІ СМАРТФОНИ (до 420px)
+   ========================================================== */
+
+@media (max-width: 420px) {
+  :root {
+    --container-padding: 1rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat,
+  .stat:nth-child(even) {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .section-title::after {
+    width: 48px;
+  }
+
+  .logo-text {
+    letter-spacing: 0.03em;
+  }
+
+  .pc-picker {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary-list li {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .summary-value {
+    text-align: left;
+  }
+}
+
+
+/* ==========================================================
+   7. ДОДАТКОВІ СТАНИ ПРИСТРОЇВ
+   ========================================================== */
+
+/* Низькі екрани (смартфон у горизонтальному положенні) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-6);
+  }
+
+  .site-nav {
+    max-height: calc(100vh - var(--header-height));
+  }
+}
+
+/* Пристрої з дотиковим екраном: без «залипаючих» ефектів наведення */
+@media (hover: none) {
+  .card:hover,
+  .gallery-item:hover img,
+  .social-link:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Вирізи екрана (iPhone з «чубчиком») */
+@supports (padding: max(0px)) {
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  }
+
+  .site-nav {
+    top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  }
+
+  .footer-bottom {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Друк: світлий фон, без навігації та ефектів */
+@media print {
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  .site-header,
+  .nav-toggle,
+  .hero-glow,
+  .modal,
+  .cta {
+    display: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  h1, h2, h3, p, li {
+    color: #000 !important;
+  }
+}

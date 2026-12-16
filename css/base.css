@@ -1,0 +1,260 @@
+/* ==========================================================
+   SHARPCAT — base.css
+   Базові стилі: body, типографіка, посилання, кнопки,
+   контейнер, доступність
+   Залежить від: reset.css, variables.css
+   ========================================================== */
+
+/* ---------- Сторінка ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--gradient-page);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---------- Заголовки ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-white);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-bold);
+}
+
+h2 {
+  font-size: var(--fs-2xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+h4 {
+  font-size: var(--fs-md);
+}
+
+h5,
+h6 {
+  font-size: var(--fs-base);
+}
+
+/* ---------- Текст ---------- */
+p {
+  color: var(--color-text-muted);
+}
+
+strong,
+b {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+small {
+  font-size: var(--fs-xs);
+}
+
+hr {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+::selection {
+  background-color: var(--color-purple);
+  color: var(--color-white);
+}
+
+/* ---------- Посилання ---------- */
+a {
+  color: var(--color-blue-light);
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-purple-light);
+}
+
+/* ---------- Доступність: видимий фокус ---------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--focus-ring);
+}
+
+/* Посилання «Перейти до змісту» — видиме лише при фокусі з клавіатури */
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-modal);
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--fw-semibold);
+  color: var(--color-white);
+  background: var(--color-purple-dark);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--color-white);
+}
+
+/* ---------- Контейнер ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-white);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-base),
+    background var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.btn:hover {
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Основна кнопка: градієнт + світіння */
+.btn-primary {
+  background: var(--gradient-accent);
+  box-shadow: var(--glow-mix);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-accent-hover);
+  box-shadow: var(--glow-purple);
+}
+
+/* Контурна кнопка */
+.btn-outline {
+  color: var(--color-blue-light);
+  border-color: var(--color-blue);
+  background: rgba(47, 123, 255, 0.06);
+}
+
+.btn-outline:hover {
+  color: var(--color-white);
+  border-color: var(--color-purple-light);
+  background: rgba(139, 61, 255, 0.18);
+  box-shadow: var(--glow-purple-soft);
+}
+
+/* Кнопка на всю ширину (у картках) */
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ---------- Форми (базовий вигляд полів) ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-dim);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-border-strong);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--color-blue);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Смуга прокрутки (Chromium/Safari) ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-purple);
+}

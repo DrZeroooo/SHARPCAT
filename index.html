@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHARPCAT Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>SHARPCAT</h1>
+        <p>Computer Club Management</p>
+    </header>
+
+    <!-- Перевірка зв'язку Electron -->
+    <div style="text-align: center; margin: 15px;">
+        <button id="pingButton">Перевірити зв'язок</button>
+        <p id="pingResult"></p>
+    </div>
+
+    <main class="container">
+
+        <!-- Екран 1: Список комп'ютерів -->
+        <section id="listScreen">
+            <div class="section-header">
+                <h2>Ігрові комп'ютери</h2>
+                <button id="addButton">+ Додати комп'ютер</button>
+            </div>
+
+            <input type="text" id="searchInput" placeholder="Пошук комп'ютера...">
+
+            <div id="computersList" class="computers-grid"></div>
+        </section>
+
+        <!-- Екран 2: Детальна інформація -->
+        <section id="detailsScreen" class="hidden">
+            <button id="backButton">← Назад</button>
+            <div id="computerDetails"></div>
+            <button id="editButton">Редагувати</button>
+            <button id="deleteButton" class="delete-button">Видалити</button>
+        </section>
+
+        <!-- Екран 3: Додавання та редагування -->
+        <section id="formScreen" class="hidden">
+            <h2 id="formTitle">Додати комп'ютер</h2>
+
+            <form id="computerForm">
+                <label>Назва комп'ютера</label>
+                <input type="text" id="nameInput" required>
+
+                <label>Категорія</label>
+                <select id="typeInput">
+                    <option value="Standard">Standard</option>
+                    <option value="Pro">Pro</option>
+                    <option value="VIP">VIP</option>
+                </select>
+
+                <label>Процесор</label>
+                <input type="text" id="processorInput" required>
+
+                <label>Відеокарта</label>
+                <input type="text" id="videoCardInput" required>
+
+                <label>Оперативна пам'ять</label>
+                <input type="text" id="ramInput" required>
+
+                <label>Монітор</label>
+                <input type="text" id="monitorInput" required>
+
+                <label>Опис</label>
+                <textarea id="descriptionInput"></textarea>
+
+                <button type="submit">Зберегти</button>
+                <button type="button" id="cancelButton">Скасувати</button>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>

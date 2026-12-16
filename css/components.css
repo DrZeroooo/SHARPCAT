@@ -1,0 +1,930 @@
+
+/* ==========================================================
+   SHARPCAT — components.css
+   Повторювані блоки: шапка, навігація, секції, картки,
+   бейджі, форми бронювання, модальні вікна, футер
+   Залежить від: reset.css, variables.css, base.css
+   Кнопки (.btn) описані в base.css
+   ========================================================== */
+
+
+/* ==========================================================
+   1. ШАПКА
+   ========================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-height);
+  background: rgba(5, 7, 15, 0.8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 rgba(47, 123, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-white);
+}
+
+.logo:hover {
+  color: var(--color-white);
+}
+
+.logo-mark {
+  color: var(--color-blue-light);
+  filter: drop-shadow(0 0 6px rgba(47, 123, 255, 0.8));
+  transition: color var(--transition-base), filter var(--transition-base);
+}
+
+.logo:hover .logo-mark {
+  color: var(--color-purple-light);
+  filter: drop-shadow(0 0 8px rgba(139, 61, 255, 0.9));
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+}
+
+.logo-accent {
+  color: var(--color-purple-light);
+  text-shadow: var(--text-glow-purple);
+}
+
+
+/* ==========================================================
+   2. НАВІГАЦІЯ
+   ========================================================== */
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.55rem 1rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.nav-link:hover {
+  color: var(--color-white);
+  background: rgba(47, 123, 255, 0.12);
+}
+
+.nav-link.is-active {
+  color: var(--color-white);
+  background: rgba(139, 61, 255, 0.2);
+  box-shadow: inset 0 0 0 1px var(--color-purple), var(--glow-purple-soft);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.nav-toggle:hover {
+  border-color: var(--color-blue);
+  box-shadow: var(--glow-blue-soft);
+}
+
+.nav-toggle-bar {
+  display: block;
+  height: 2px;
+  background: var(--color-white);
+  border-radius: var(--radius-pill);
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: var(--z-menu);
+    padding: var(--space-4) var(--container-padding) var(--space-5);
+    background: rgba(5, 7, 15, 0.96);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+  }
+
+  .site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    padding: 0.85rem 1rem;
+    font-size: var(--fs-base);
+  }
+}
+
+
+/* ==========================================================
+   3. СЕКЦІЇ ТА СІТКИ
+   ========================================================== */
+
+.section {
+  padding-block: var(--section-padding);
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: var(--space-7);
+}
+
+.section-title {
+  position: relative;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  background: var(--gradient-accent);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glow-mix);
+}
+
+.section-lead {
+  font-size: var(--fs-md);
+}
+
+.section-more {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-semibold);
+}
+
+.link-arrow::after {
+  content: "\2192";
+  transition: transform var(--transition-fast);
+}
+
+.link-arrow:hover::after {
+  transform: translateX(4px);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+
+/* ==========================================================
+   4. КАРТКИ
+   ========================================================== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-blue);
+  box-shadow: var(--shadow-md), var(--glow-blue-soft);
+}
+
+.card-title {
+  font-size: var(--fs-lg);
+}
+
+.card-text {
+  font-size: var(--fs-sm);
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-2);
+  color: var(--color-blue-light);
+  background: rgba(47, 123, 255, 0.12);
+  border: 1px solid var(--color-blue-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glow-blue-soft);
+  transition: color var(--transition-base), background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.feature-card:hover .feature-icon {
+  color: var(--color-purple-light);
+  background: rgba(139, 61, 255, 0.16);
+  border-color: var(--color-purple);
+  box-shadow: var(--glow-purple-soft);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  color: var(--color-white);
+  border-radius: var(--radius-pill);
+}
+
+.badge-blue {
+  background: rgba(47, 123, 255, 0.2);
+  border: 1px solid var(--color-blue);
+  box-shadow: var(--glow-blue-soft);
+}
+
+.badge-purple {
+  background: rgba(139, 61, 255, 0.25);
+  border: 1px solid var(--color-purple);
+  box-shadow: var(--glow-purple-soft);
+}
+
+
+/* ==========================================================
+   5. КАРТКИ КОМП'ЮТЕРІВ
+   ========================================================== */
+
+.pc-card {
+  gap: var(--space-4);
+}
+
+.pc-card .btn {
+  margin-top: auto;
+}
+
+.pc-card-featured {
+  border-color: var(--color-purple);
+  box-shadow: var(--shadow-md), var(--glow-purple-soft);
+}
+
+.pc-card-featured:hover {
+  border-color: var(--color-purple-light);
+  box-shadow: var(--shadow-md), var(--glow-purple);
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  margin-block: var(--space-2);
+}
+
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  font-size: var(--fs-sm);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.spec-list li:last-child {
+  border-bottom: 0;
+}
+
+.spec-name {
+  color: var(--color-text-dim);
+}
+
+.spec-value {
+  font-weight: var(--fw-semibold);
+  text-align: right;
+  color: var(--color-text);
+}
+
+
+/* ==========================================================
+   6. КАРТКИ ТАРИФІВ
+   ========================================================== */
+
+.price-card {
+  gap: var(--space-4);
+}
+
+.price-card .btn {
+  margin-top: auto;
+}
+
+.price-card-featured {
+  border-color: var(--color-purple);
+  background:
+    linear-gradient(160deg, rgba(139, 61, 255, 0.22) 0%, rgba(13, 19, 48, 0.9) 60%),
+    var(--color-surface);
+  box-shadow: var(--shadow-md), var(--glow-purple-soft);
+}
+
+.price-card-featured:hover {
+  border-color: var(--color-purple-light);
+  box-shadow: var(--shadow-md), var(--glow-purple);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.price-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--color-white);
+  text-shadow: var(--text-glow-blue);
+}
+
+.price-card-featured .price-value {
+  text-shadow: var(--text-glow-purple);
+}
+
+.price-unit {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1em;
+  height: 1em;
+  background: var(--gradient-accent);
+  border-radius: 50%;
+  box-shadow: var(--glow-blue-soft);
+}
+
+.check-list li::after {
+  content: "";
+  position: absolute;
+  left: 0.33em;
+  top: 0.45em;
+  width: 0.3em;
+  height: 0.5em;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0.75);
+}
+
+
+/* ==========================================================
+   7. ЗАКЛИК ДО ДІЇ
+   ========================================================== */
+
+.cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top left, rgba(47, 123, 255, 0.25), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(139, 61, 255, 0.3), transparent 55%),
+    var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glow-mix);
+}
+
+.cta-title {
+  font-size: var(--fs-2xl);
+}
+
+.cta-text {
+  max-width: 480px;
+  font-size: var(--fs-md);
+}
+
+
+/* ==========================================================
+   8. ФОРМИ БРОНЮВАННЯ
+   ========================================================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.form-title {
+  font-size: var(--fs-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-5);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+.form-hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-dim);
+}
+
+.form-error {
+  display: none;
+  font-size: var(--fs-xs);
+  color: var(--color-danger);
+}
+
+.has-error input,
+.has-error select,
+.has-error textarea {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.2);
+}
+
+.has-error .form-error {
+  display: block;
+}
+
+.form-success {
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-success);
+  background: rgba(46, 230, 166, 0.1);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+}
+
+.pc-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: var(--space-3);
+}
+
+.pc-option {
+  position: relative;
+}
+
+.pc-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pc-option-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.pc-option input:hover + .pc-option-label {
+  border-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.pc-option input:checked + .pc-option-label {
+  color: var(--color-white);
+  background: rgba(139, 61, 255, 0.25);
+  border-color: var(--color-purple-light);
+  box-shadow: var(--glow-purple-soft);
+}
+
+.pc-option input:focus-visible + .pc-option-label {
+  box-shadow: var(--focus-ring);
+}
+
+.pc-option input:disabled {
+  cursor: not-allowed;
+}
+
+.pc-option input:disabled + .pc-option-label {
+  color: var(--color-text-dim);
+  background: var(--color-black);
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-2);
+}
+
+.time-slot {
+  position: relative;
+}
+
+.time-slot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.time-slot-label {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.time-slot input:hover + .time-slot-label {
+  border-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.time-slot input:checked + .time-slot-label {
+  color: var(--color-white);
+  background: var(--gradient-accent);
+  border-color: transparent;
+  box-shadow: var(--glow-blue-soft);
+}
+
+.time-slot input:focus-visible + .time-slot-label {
+  box-shadow: var(--focus-ring);
+}
+
+.time-slot input:disabled {
+  cursor: not-allowed;
+}
+
+.time-slot input:disabled + .time-slot-label {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+
+/* ==========================================================
+   9. МОДАЛЬНІ ВІКНА
+   ========================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.modal.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 4, 10, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - var(--space-6));
+  padding: var(--space-6);
+  overflow-y: auto;
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-purple);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--glow-purple);
+  transform: translateY(16px) scale(0.97);
+  transition: transform var(--transition-base);
+}
+
+.modal.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-title {
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-7);
+  font-size: var(--fs-xl);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  transition: color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.modal-close:hover {
+  color: var(--color-white);
+  border-color: var(--color-purple-light);
+  box-shadow: var(--glow-purple-soft);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+
+/* ==========================================================
+   10. ФУТЕР
+   ========================================================== */
+
+.site-footer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  background: var(--color-black);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -1px 0 rgba(139, 61, 255, 0.35), 0 -12px 40px rgba(47, 123, 255, 0.08);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-6);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer-brand {
+  gap: var(--space-4);
+}
+
+.footer-title {
+  font-size: var(--fs-md);
+  color: var(--color-white);
+}
+
+.footer-text {
+  max-width: 280px;
+  font-size: var(--fs-sm);
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.footer-list a,
+.footer-address a {
+  color: var(--color-text-muted);
+}
+
+.footer-list a:hover,
+.footer-address a:hover {
+  color: var(--color-blue-light);
+}
+
+.footer-address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.footer-address p {
+  color: inherit;
+}
+
+.footer-bottom {
+  margin-top: var(--space-7);
+  padding-block: var(--space-5);
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--color-text-dim);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-bottom p {
+  color: inherit;
+}
+
+
+/* Додаткові ефекти наведення */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(47, 123, 255, 0.5);
+}
+
+.card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px) scale(1.02);
+}
+
+
+/* Фотографії ігрових комп'ютерів */
+.computer-image {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.computer-card:hover .computer-image {
+    transform: scale(1.05);
+}
+
+
+/* Анімація появи карток комп'ютерів */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.computer-card {
+    animation: cardAppear 0.6s ease forwards;
+}

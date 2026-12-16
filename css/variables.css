@@ -1,0 +1,122 @@
+/* ==========================================================
+   SHARPCAT — variables.css
+   Глобальні CSS-змінні: кольори, шрифти, відступи,
+   заокруглення, тіні та ефекти світіння
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Кольори: фони ---------- */
+  --color-black: #05070f;          /* основний фон сторінки */
+  --color-bg: #05070f;
+  --color-bg-alt: #0a0e1f;         /* чергові секції */
+  --color-navy: #0d1330;           /* темно-синій */
+  --color-surface: #111836;        /* картки, панелі */
+  --color-surface-2: #182046;      /* картки при наведенні, поля форм */
+  --color-border: #232c5a;         /* рамки */
+  --color-border-strong: #34408a;
+
+  /* ---------- Кольори: акценти ---------- */
+  --color-blue: #2f7bff;           /* основний синій */
+  --color-blue-light: #5ea0ff;
+  --color-blue-dark: #1553d6;
+  --color-cyan: #38d6ff;           /* допоміжний, для дрібних деталей */
+  --color-purple: #8b3dff;         /* основний фіолетовий */
+  --color-purple-light: #b27bff;
+  --color-purple-dark: #6221d1;
+
+  /* ---------- Кольори: текст ---------- */
+  --color-white: #ffffff;
+  --color-text: #eef1ff;           /* основний текст */
+  --color-text-muted: #aab2d5;     /* другорядний текст */
+  --color-text-dim: #707aa6;       /* підписи, неактивні елементи */
+
+  /* ---------- Кольори: стани ---------- */
+  --color-success: #2ee6a6;
+  --color-warning: #ffc233;
+  --color-danger: #ff4d6d;
+
+  /* ---------- Градієнти ---------- */
+  --gradient-accent: linear-gradient(135deg, var(--color-blue) 0%, var(--color-purple) 100%);
+  --gradient-accent-hover: linear-gradient(135deg, var(--color-blue-light) 0%, var(--color-purple-light) 100%);
+  --gradient-surface: linear-gradient(160deg, var(--color-surface) 0%, var(--color-navy) 100%);
+  --gradient-page: radial-gradient(ellipse at top, var(--color-navy) 0%, var(--color-black) 60%);
+
+  /* ---------- Шрифти ---------- */
+  --font-heading: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Exo 2", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 800;
+
+  /* Розміри тексту (плавні, адаптивні) */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --fs-hero: clamp(2.75rem, 1.5rem + 7vw, 6rem);
+
+  --lh-tight: 1.15;
+  --lh-base: 1.6;
+  --ls-wide: 0.06em;
+
+  /* ---------- Відступи ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --section-padding: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+
+  /* ---------- Розміри макета ---------- */
+  --container-width: 1200px;
+  --container-padding: 1.25rem;
+  --header-height: 72px;
+
+  /* ---------- Заокруглення ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---------- Тіні ---------- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.65);
+
+  /* ---------- Ефекти світіння ---------- */
+  --glow-blue: 0 0 18px rgba(47, 123, 255, 0.55), 0 0 42px rgba(47, 123, 255, 0.25);
+  --glow-blue-soft: 0 0 24px rgba(47, 123, 255, 0.25);
+  --glow-purple: 0 0 18px rgba(139, 61, 255, 0.6), 0 0 42px rgba(139, 61, 255, 0.28);
+  --glow-purple-soft: 0 0 24px rgba(139, 61, 255, 0.25);
+  --glow-mix: 0 0 20px rgba(47, 123, 255, 0.45), 0 0 44px rgba(139, 61, 255, 0.35);
+
+  --text-glow-blue: 0 0 14px rgba(47, 123, 255, 0.8), 0 0 34px rgba(47, 123, 255, 0.45);
+  --text-glow-purple: 0 0 14px rgba(139, 61, 255, 0.8), 0 0 34px rgba(139, 61, 255, 0.45);
+
+  /* Кільце фокуса для клавіатурної навігації */
+  --focus-ring: 0 0 0 3px rgba(94, 160, 255, 0.55);
+
+  /* ---------- Анімації ---------- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* ---------- Шари (z-index) ---------- */
+  --z-base: 1;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-modal: 300;
+}
