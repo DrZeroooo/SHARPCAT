@@ -1,7 +1,7 @@
 
 require("dotenv").config();
 
-const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, ipcMain, Menu } = require("electron");
 const db = require("./db");
 
 // Створення головного вікна програми
@@ -11,6 +11,7 @@ function createWindow() {
         height: 750,
         minWidth: 1024,
         minHeight: 700,
+        title: "SHARPCAT — Комп'ютерний клуб",
         webPreferences: {
             preload: __dirname + "/preload.js",
             contextIsolation: true,
@@ -19,6 +20,58 @@ function createWindow() {
     });
 
     win.loadFile("index.html");
+}
+
+// Створення меню програми
+function createMenu() {
+    const template = [
+        {
+            label: "Файл",
+            submenu: [
+                {
+                    label: "Перезавантажити",
+                    accelerator: "Ctrl+R",
+                    click: () => {
+                        const win = BrowserWindow.getFocusedWindow();
+                        if (win) win.reload();
+                    }
+                },
+                { type: "separator" },
+                {
+                    label: "Вихід",
+                    accelerator: "Alt+F4",
+                    click: () => app.quit()
+                }
+            ]
+        },
+        {
+            label: "Довідка",
+            submenu: [
+                {
+                    label: "Гарячі клавіші",
+                    click: () => {
+                        const win = BrowserWindow.getFocusedWindow();
+
+                        if (win) {
+                            win.webContents.executeJavaScript(`
+                                alert(
+                                    "ГАРЯЧІ КЛАВІШІ SHARPCAT\\n\\n" +
+                                    "Ctrl + N — додати комп'ютер\\n" +
+                                    "Enter — підтвердити форму\\n" +
+                                    "Escape — повернутися назад\\n" +
+                                    "Ctrl + R — перезавантажити програму\\n" +
+                                    "Alt + F4 — закрити програму"
+                                );
+                            `);
+                        }
+                    }
+                }
+            ]
+        }
+    ];
+
+    const menu = Menu.buildFromTemplate(template);
+    Menu.setApplicationMenu(menu);
 }
 
 // Обробка запитів від інтерфейсу
@@ -61,5 +114,6 @@ app.whenReady().then(async () => {
         console.error("MongoDB connection error:", error);
     }
 
+    createMenu();
     createWindow();
 });
