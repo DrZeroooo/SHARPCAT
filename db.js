@@ -10,7 +10,7 @@ let db;
 const initialComputers = [
     {
         id: 1,
-        name: "SHARPCAT Standard",
+        name: "SHARPCAT Phantom",
         type: "Standard",
         processor: "Intel Core i5-12400F",
         videoCard: "RTX 3060",
@@ -20,7 +20,7 @@ const initialComputers = [
     },
     {
         id: 2,
-        name: "SHARPCAT Pro",
+        name: "SHARPCAT Predator",
         type: "Pro",
         processor: "AMD Ryzen 5 5600",
         videoCard: "RTX 4060",
@@ -30,13 +30,83 @@ const initialComputers = [
     },
     {
         id: 3,
-        name: "SHARPCAT VIP",
+        name: "SHARPCAT Titan",
         type: "VIP",
         processor: "Intel Core i7-13700F",
         videoCard: "RTX 4070",
         ram: "32 GB",
         monitor: "240 Hz",
         description: "Максимальна продуктивність для ігор."
+    },
+    {
+        id: 4,
+        name: "SHARPCAT Shadow",
+        type: "Standard",
+        processor: "Intel Core i5-13400F",
+        videoCard: "RTX 3060",
+        ram: "16 GB",
+        monitor: "144 Hz",
+        description: "Комп'ютер для повсякденних ігор."
+    },
+    {
+        id: 5,
+        name: "SHARPCAT Vortex",
+        type: "Pro",
+        processor: "AMD Ryzen 5 7600",
+        videoCard: "RTX 4060 Ti",
+        ram: "32 GB",
+        monitor: "165 Hz",
+        description: "Комп'ютер для швидких онлайн-ігор."
+    },
+    {
+        id: 6,
+        name: "SHARPCAT Dominator",
+        type: "VIP",
+        processor: "Intel Core i7-14700F",
+        videoCard: "RTX 4070 SUPER",
+        ram: "32 GB",
+        monitor: "240 Hz",
+        description: "Потужна система для сучасних ігор."
+    },
+    {
+        id: 7,
+        name: "SHARPCAT Blizzard",
+        type: "Standard",
+        processor: "AMD Ryzen 5 5500",
+        videoCard: "RTX 3050",
+        ram: "16 GB",
+        monitor: "144 Hz",
+        description: "Доступний комп'ютер для ігор."
+    },
+    {
+        id: 8,
+        name: "SHARPCAT Nemesis",
+        type: "Pro",
+        processor: "Intel Core i5-14400F",
+        videoCard: "RTX 4060",
+        ram: "32 GB",
+        monitor: "180 Hz",
+        description: "Збалансований комп'ютер для геймерів."
+    },
+    {
+        id: 9,
+        name: "SHARPCAT Reaper",
+        type: "VIP",
+        processor: "AMD Ryzen 7 7800X3D",
+        videoCard: "RTX 4080",
+        ram: "32 GB",
+        monitor: "240 Hz",
+        description: "Висока продуктивність для кіберспорту."
+    },
+    {
+        id: 10,
+        name: "SHARPCAT CyberWolf",
+        type: "Standard",
+        processor: "Intel Core i5-12400F",
+        videoCard: "RTX 3060 Ti",
+        ram: "16 GB",
+        monitor: "165 Hz",
+        description: "Надійний комп'ютер для різних ігор."
     }
 ];
 
@@ -69,6 +139,10 @@ function validateComputer(data) {
         }
     }
 
+    if (data.name.trim().length > 50) {
+        throw new Error("Назва не може бути довшою за 50 символів");
+    }
+
     if (!["Standard", "Pro", "VIP"].includes(data.type)) {
         throw new Error("Некоректна категорія комп'ютера");
     }
@@ -99,11 +173,23 @@ async function connect() {
 
 async function seed() {
     const items = db.collection("items");
-    const count = await items.countDocuments();
 
-    if (count === 0) {
-        await items.insertMany(initialComputers);
-    }
+    await items.bulkWrite(
+        initialComputers.map(computer => {
+            const { name, ...otherFields } = computer;
+
+            return {
+                updateOne: {
+                    filter: { id: computer.id },
+                    update: {
+                        $set: { name },
+                        $setOnInsert: otherFields
+                    },
+                    upsert: true
+                }
+            };
+        })
+    );
 }
 
 async function list() {
