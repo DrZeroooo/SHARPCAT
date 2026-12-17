@@ -1,57 +1,7 @@
 
-let computers = [
-    {
-        id: 1,
-        name: "SHARPCAT Standard",
-        type: "Standard",
-        processor: "Intel Core i5-12400F",
-        videoCard: "RTX 3060",
-        ram: "16 GB",
-        monitor: "144 Hz",
-        description: "Комп'ютер для комфортної гри."
-    },
-    {
-        id: 2,
-        name: "SHARPCAT Pro",
-        type: "Pro",
-        processor: "AMD Ryzen 5 5600",
-        videoCard: "RTX 4060",
-        ram: "32 GB",
-        monitor: "165 Hz",
-        description: "Потужний комп'ютер для кіберспорту."
-    },
-    {
-        id: 3,
-        name: "SHARPCAT VIP",
-        type: "VIP",
-        processor: "Intel Core i7-13700F",
-        videoCard: "RTX 4070",
-        ram: "32 GB",
-        monitor: "240 Hz",
-        description: "Максимальна продуктивність для ігор."
-    }
-];
-
+let computers = [];
 let selectedComputer = null;
 let editMode = false;
-
-// Перевірка зв'язку з Electron
-document.getElementById("pingButton").addEventListener("click", async () => {
-    const result = document.getElementById("pingResult");
-
-    try {
-        const response = await window.api.ping();
-
-        if (response.ok) {
-            result.textContent = response.data;
-        } else {
-            result.textContent = "Помилка зв'язку";
-        }
-    } catch (error) {
-        result.textContent = "Помилка зв'язку з Electron";
-        console.error(error);
-    }
-});
 
 const listScreen = document.getElementById("listScreen");
 const detailsScreen = document.getElementById("detailsScreen");
@@ -62,6 +12,15 @@ const searchInput = document.getElementById("searchInput");
 const computerDetails = document.getElementById("computerDetails");
 const computerForm = document.getElementById("computerForm");
 
+const errorMessage = document.createElement("p");
+errorMessage.style.color = "#ff5555";
+errorMessage.style.textAlign = "center";
+computerForm.prepend(errorMessage);
+
+function showError(message) {
+    errorMessage.textContent = message;
+}
+
 function showScreen(screen) {
     listScreen.classList.add("hidden");
     detailsScreen.classList.add("hidden");
@@ -70,21 +29,52 @@ function showScreen(screen) {
     screen.classList.remove("hidden");
 }
 
+async function loadComputers() {
+    computersList.innerHTML = "<p>Завантаження...</p>";
+
+    try {
+        const response = await window.api.itemsList();
+
+        if (!response.ok) {
+            throw new Error(response.error);
+        }
+
+        computers = response.data;
+        displayComputers();
+    } catch (error) {
+        computersList.innerHTML = "";
+        showError("Помилка завантаження: " + error.message);
+        console.error(error);
+    }
+}
+
 function displayComputers() {
     computersList.innerHTML = "";
 
     const filtered = searchComputers(computers, searchInput.value);
 
+    if (filtered.length === 0) {
+        computersList.innerHTML = "<p>Комп'ютерів не знайдено.</p>";
+        return;
+    }
+
     filtered.forEach(computer => {
         const card = document.createElement("div");
         card.className = "computer-card";
 
-        card.innerHTML = `
-            <h3>${computer.name}</h3>
-            <p>Категорія: ${computer.type}</p>
-            <p>Процесор: ${computer.processor}</p>
-            <p>Відеокарта: ${computer.videoCard}</p>
-        `;
+        const title = document.createElement("h3");
+        title.textContent = computer.name;
+
+        const type = document.createElement("p");
+        type.textContent = "Категорія: " + computer.type;
+
+        const processor = document.createElement("p");
+        processor.textContent = "Процесор: " + computer.processor;
+
+        const videoCard = document.createElement("p");
+        videoCard.textContent = "Відеокарта: " + computer.videoCard;
+
+        card.append(title, type, processor, videoCard);
 
         card.addEventListener("click", () => {
             selectedComputer = computer;
@@ -96,23 +86,37 @@ function displayComputers() {
 }
 
 function displayDetails() {
-    computerDetails.innerHTML = `
-        <h2>${selectedComputer.name}</h2>
-        <p>Категорія: ${selectedComputer.type}</p>
-        <p>Процесор: ${selectedComputer.processor}</p>
-        <p>Відеокарта: ${selectedComputer.videoCard}</p>
-        <p>Оперативна пам'ять: ${selectedComputer.ram}</p>
-        <p>Монітор: ${selectedComputer.monitor}</p>
-        <p>Опис: ${selectedComputer.description}</p>
-    `;
+    if (!selectedComputer) return;
+
+    computerDetails.innerHTML = "";
+
+    const fields = [
+        ["Назва", selectedComputer.name],
+        ["Категорія", selectedComputer.type],
+        ["Процесор", selectedComputer.processor],
+        ["Відеокарта", selectedComputer.videoCard],
+        ["Оперативна пам'ять", selectedComputer.ram],
+        ["Монітор", selectedComputer.monitor],
+        ["Опис", selectedComputer.description]
+    ];
+
+    const title = document.createElement("h2");
+    title.textContent = selectedComputer.name;
+    computerDetails.appendChild(title);
+
+    fields.slice(1).forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = label + ": " + value;
+        computerDetails.appendChild(paragraph);
+    });
 
     showScreen(detailsScreen);
 }
 
 function openForm(computer = null) {
     editMode = computer !== null;
-
     computerForm.reset();
+    showError("");
 
     document.getElementById("formTitle").textContent =
         editMode ? "Редагувати комп'ютер" : "Додати комп'ютер";
@@ -129,6 +133,21 @@ function openForm(computer = null) {
 
     showScreen(formScreen);
 }
+
+document.getElementById("pingButton").addEventListener("click", async () => {
+    const result = document.getElementById("pingResult");
+
+    try {
+        const response = await window.api.ping();
+
+        result.textContent = response.ok
+            ? response.data
+            : "Помилка зв'язку";
+    } catch (error) {
+        result.textContent = "Помилка зв'язку з Electron";
+        console.error(error);
+    }
+});
 
 document.getElementById("addButton").addEventListener("click", () => {
     selectedComputer = null;
@@ -147,60 +166,84 @@ document.getElementById("editButton").addEventListener("click", () => {
     openForm(selectedComputer);
 });
 
-document.getElementById("deleteButton").addEventListener("click", () => {
+document.getElementById("deleteButton").addEventListener("click", async () => {
+    if (!selectedComputer) return;
+
     if (confirm("Видалити цей комп'ютер?")) {
-        computers = deleteComputer(computers, selectedComputer.id);
+        try {
+            const response = await window.api.itemsDelete(selectedComputer.id);
 
-        selectedComputer = null;
+            if (!response.ok) {
+                throw new Error(response.error);
+            }
 
-        showScreen(listScreen);
-        displayComputers();
+            await window.api.historyCreate("Видалення", selectedComputer);
+
+            selectedComputer = null;
+            showScreen(listScreen);
+            await loadComputers();
+        } catch (error) {
+            alert("Помилка видалення: " + error.message);
+        }
     }
 });
 
-computerForm.addEventListener("submit", event => {
+computerForm.addEventListener("submit", async event => {
     event.preventDefault();
+    showError("");
 
     const computer = {
-        id: editMode ? selectedComputer.id : Date.now(),
-        name: document.getElementById("nameInput").value,
+        name: document.getElementById("nameInput").value.trim(),
         type: document.getElementById("typeInput").value,
-        processor: document.getElementById("processorInput").value,
-        videoCard: document.getElementById("videoCardInput").value,
-        ram: document.getElementById("ramInput").value,
-        monitor: document.getElementById("monitorInput").value,
-        description: document.getElementById("descriptionInput").value
+        processor: document.getElementById("processorInput").value.trim(),
+        videoCard: document.getElementById("videoCardInput").value.trim(),
+        ram: document.getElementById("ramInput").value.trim(),
+        monitor: document.getElementById("monitorInput").value.trim(),
+        description: document.getElementById("descriptionInput").value.trim()
     };
 
-    const nameInput = document.getElementById("nameInput");
     const check = validateComputer(computer);
 
     if (!check.isValid) {
-        nameInput.setCustomValidity(check.message);
-        nameInput.reportValidity();
+        showError(check.message);
         return;
     }
 
-    nameInput.setCustomValidity("");
+    try {
+        let response;
 
-    if (editMode) {
-        const index = computers.findIndex(
-            item => item.id === selectedComputer.id
+        if (editMode) {
+            response = await window.api.itemsUpdate(
+                selectedComputer.id,
+                computer
+            );
+        } else {
+            response = await window.api.itemsCreate(computer);
+        }
+
+        if (!response.ok) {
+            throw new Error(response.error);
+        }
+
+        const savedComputer = response.data;
+
+        await window.api.historyCreate(
+            editMode ? "Редагування" : "Додавання",
+            savedComputer
         );
 
-        computers[index] = computer;
-    } else {
-        computers = addComputer(computers, computer);
-    }
+        selectedComputer = savedComputer;
 
-    selectedComputer = computer;
-    displayComputers();
-    displayDetails();
+        await loadComputers();
+        displayDetails();
+    } catch (error) {
+        showError("Помилка збереження: " + error.message);
+        console.error(error);
+    }
 });
 
 searchInput.addEventListener("input", displayComputers);
 
-// Обробка клавіш Enter та Esc
 document.addEventListener("keydown", event => {
     if (formScreen.classList.contains("hidden")) return;
 
@@ -217,4 +260,4 @@ document.addEventListener("keydown", event => {
     }
 });
 
-displayComputers();
+loadComputers();
