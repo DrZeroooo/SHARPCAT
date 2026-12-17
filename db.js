@@ -110,6 +110,7 @@ const initialComputers = [
     }
 ];
 
+// Очищення даних комп'ютера
 function cleanItem(item) {
     return {
         id: Number(item.id),
@@ -123,6 +124,7 @@ function cleanItem(item) {
     };
 }
 
+// Перевірка даних комп'ютера
 function validateComputer(data) {
     if (!data || typeof data !== "object" || Array.isArray(data)) {
         throw new Error("Некоректні дані комп'ютера");
@@ -158,6 +160,7 @@ function validateComputer(data) {
     };
 }
 
+// Підключення до MongoDB
 async function connect() {
     if (db) return db;
 
@@ -171,6 +174,7 @@ async function connect() {
     return db;
 }
 
+// Початкове наповнення бази комп'ютерами
 async function seed() {
     const items = db.collection("items");
 
@@ -192,6 +196,7 @@ async function seed() {
     );
 }
 
+// Отримання списку комп'ютерів
 async function list() {
     const items = await db.collection("items")
         .find({})
@@ -201,6 +206,7 @@ async function list() {
     return items.map(cleanItem);
 }
 
+// Додавання комп'ютера
 async function create(data) {
     const computer = validateComputer(data);
     const items = db.collection("items");
@@ -219,6 +225,7 @@ async function create(data) {
     return cleanItem(newComputer);
 }
 
+// Редагування комп'ютера
 async function update(id, data) {
     const computerId = Number(id);
 
@@ -240,6 +247,7 @@ async function update(id, data) {
     return cleanItem({ id: computerId, ...computer });
 }
 
+// Видалення комп'ютера
 async function remove(id) {
     const computerId = Number(id);
 
@@ -258,6 +266,7 @@ async function remove(id) {
     return { deleted: true };
 }
 
+// Отримання історії дій
 async function historyList() {
     return await db.collection("history")
         .find({})
@@ -265,6 +274,7 @@ async function historyList() {
         .toArray();
 }
 
+// Додавання запису в історію
 async function historyCreate(action, computer) {
     await db.collection("history").insertOne({
         action,
@@ -274,6 +284,73 @@ async function historyCreate(action, computer) {
     });
 }
 
+// Створення бронювання комп'ютера
+async function createBooking(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("Некоректні дані бронювання.");
+    }
+
+    const computerId = Number(data.computerId);
+    const duration = Number(data.duration);
+
+    if (!Number.isSafeInteger(computerId) || computerId <= 0) {
+        throw new Error("Виберіть комп'ютер.");
+    }
+
+    if (typeof data.date !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+        throw new Error("Некоректна дата.");
+    }
+
+    if (typeof data.time !== "string" ||
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(data.time)) {
+        throw new Error("Некоректний час.");
+    }
+
+    if (!Number.isInteger(duration) || duration < 1 || duration > 8) {
+        throw new Error("Тривалість має бути від 1 до 8 годин.");
+    }
+
+    const [year, month, day] = data.date.split("-").map(Number);
+    const [hours, minutes] = data.time.split(":").map(Number);
+
+    const bookingDate = new Date(year, month - 1, day, hours, minutes);
+
+    if (
+        bookingDate.getFullYear() !== year ||
+        bookingDate.getMonth() !== month - 1 ||
+        bookingDate.getDate() !== day
+    ) {
+        throw new Error("Некоректна дата.");
+    }
+
+    if (bookingDate.getTime() <= Date.now()) {
+        throw new Error("Не можна бронювати на минулий час.");
+    }
+
+    const computer = await db.collection("items").findOne({
+        id: computerId
+    });
+
+    if (!computer) {
+        throw new Error("Обраний комп'ютер не знайдено.");
+    }
+
+    const booking = {
+        computerId: computerId,
+        computerName: computer.name,
+        date: data.date,
+        time: data.time,
+        duration: duration,
+        createdAt: new Date()
+    };
+
+    await db.collection("bookings").insertOne(booking);
+
+    return booking;
+}
+
+// Експорт функцій для інших файлів
 module.exports = {
     connect,
     list,
@@ -281,5 +358,6 @@ module.exports = {
     update,
     delete: remove,
     historyList,
-    historyCreate
+    historyCreate,
+    createBooking
 };

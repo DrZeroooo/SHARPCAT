@@ -14,7 +14,6 @@
         <p>Computer Club Management</p>
     </header>
 
-    <!-- Перевірка зв'язку Electron -->
     <div style="text-align: center; margin: 15px;">
         <button id="pingButton">Перевірити зв'язок</button>
         <p id="pingResult"></p>
@@ -26,7 +25,10 @@
         <section id="listScreen">
             <div class="section-header">
                 <h2>Ігрові комп'ютери</h2>
-                <button id="addButton">+ Додати комп'ютер</button>
+                <div>
+                    <button id="bookingButton">Забронювати комп'ютер</button>
+                    <button id="addButton">+ Додати комп'ютер</button>
+                </div>
             </div>
 
             <input type="text" id="searchInput" placeholder="Пошук комп'ютера...">
@@ -74,6 +76,41 @@
 
                 <button type="submit">Зберегти</button>
                 <button type="button" id="cancelButton">Скасувати</button>
+            </form>
+        </section>
+
+        <!-- Екран 4: Бронювання комп'ютера -->
+        <section id="bookingScreen" class="hidden">
+            <h2>Бронювання комп'ютера</h2>
+
+            <form id="bookingForm">
+                <label>Виберіть комп'ютер</label>
+                <select id="bookingComputer" required>
+                    <option value="">Оберіть комп'ютер</option>
+                </select>
+
+                <label>Дата бронювання</label>
+                <input type="date" id="bookingDate" required>
+
+                <label>Час початку</label>
+                <input type="time" id="bookingTime" required>
+
+                <label>Тривалість (годин)</label>
+                <select id="bookingDuration" required>
+                    <option value="1">1 година</option>
+                    <option value="2">2 години</option>
+                    <option value="3">3 години</option>
+                    <option value="4">4 години</option>
+                    <option value="5">5 годин</option>
+                    <option value="6">6 годин</option>
+                    <option value="7">7 годин</option>
+                    <option value="8">8 годин</option>
+                </select>
+
+                <p id="bookingMessage"></p>
+
+                <button type="submit">Забронювати</button>
+                <button type="button" id="cancelBookingButton">Скасувати</button>
             </form>
         </section>
 

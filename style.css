@@ -146,3 +146,38 @@ input, select, textarea {
         gap: 15px;
     }
 }
+
+/* ---------- Бронювання комп'ютера ---------- */
+
+#bookingForm {
+    max-width: 650px;
+    background: #1b1d2d;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#bookingForm label {
+    display: block;
+    color: #c0c2d5;
+}
+
+#bookingForm button {
+    margin-top: 10px;
+}
+
+#bookingMessage {
+    margin: 10px 0;
+    color: #6c9aff;
+    line-height: 1.5;
+}
+
+#bookingButton {
+    margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+    #bookingButton {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}

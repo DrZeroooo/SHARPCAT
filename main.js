@@ -4,6 +4,7 @@ require("dotenv").config();
 const { app, BrowserWindow, ipcMain } = require("electron");
 const db = require("./db");
 
+// Створення головного вікна програми
 function createWindow() {
     const win = new BrowserWindow({
         width: 1100,
@@ -20,6 +21,7 @@ function createWindow() {
     win.loadFile("index.html");
 }
 
+// Обробка запитів від інтерфейсу
 function handleRequest(channel, action) {
     ipcMain.handle(channel, async (event, ...args) => {
         try {
@@ -32,16 +34,25 @@ function handleRequest(channel, action) {
     });
 }
 
+// Перевірка зв'язку
 handleRequest("ping", () => "pong");
+
+// Робота з комп'ютерами
 handleRequest("items:list", () => db.list());
 handleRequest("items:create", (data) => db.create(data));
 handleRequest("items:update", (id, data) => db.update(id, data));
 handleRequest("items:delete", (id) => db.delete(id));
+
+// Робота з історією
 handleRequest("history:list", () => db.historyList());
 handleRequest("history:create", (action, computer) =>
     db.historyCreate(action, computer)
 );
 
+// Створення бронювання комп'ютера
+handleRequest("bookings:create", (data) => db.createBooking(data));
+
+// Підключення до бази даних та запуск програми
 app.whenReady().then(async () => {
     try {
         await db.connect();

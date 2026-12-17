@@ -6,29 +6,41 @@ let editMode = false;
 const listScreen = document.getElementById("listScreen");
 const detailsScreen = document.getElementById("detailsScreen");
 const formScreen = document.getElementById("formScreen");
+const bookingScreen = document.getElementById("bookingScreen");
 
 const computersList = document.getElementById("computersList");
 const searchInput = document.getElementById("searchInput");
 const computerDetails = document.getElementById("computerDetails");
 const computerForm = document.getElementById("computerForm");
 
+const bookingForm = document.getElementById("bookingForm");
+const bookingComputer = document.getElementById("bookingComputer");
+const bookingDate = document.getElementById("bookingDate");
+const bookingTime = document.getElementById("bookingTime");
+const bookingDuration = document.getElementById("bookingDuration");
+const bookingMessage = document.getElementById("bookingMessage");
+
 const errorMessage = document.createElement("p");
 errorMessage.style.color = "#ff5555";
 errorMessage.style.textAlign = "center";
 computerForm.prepend(errorMessage);
 
+// Відображення помилок
 function showError(message) {
     errorMessage.textContent = message;
 }
 
+// Перемикання між екранами
 function showScreen(screen) {
     listScreen.classList.add("hidden");
     detailsScreen.classList.add("hidden");
     formScreen.classList.add("hidden");
+    bookingScreen.classList.add("hidden");
 
     screen.classList.remove("hidden");
 }
 
+// Завантаження комп'ютерів
 async function loadComputers() {
     computersList.innerHTML = "<p>Завантаження...</p>";
 
@@ -48,6 +60,7 @@ async function loadComputers() {
     }
 }
 
+// Відображення списку комп'ютерів
 function displayComputers() {
     computersList.innerHTML = "";
 
@@ -85,6 +98,7 @@ function displayComputers() {
     });
 }
 
+// Відображення інформації про комп'ютер
 function displayDetails() {
     if (!selectedComputer) return;
 
@@ -113,6 +127,7 @@ function displayDetails() {
     showScreen(detailsScreen);
 }
 
+// Відкриття форми комп'ютера
 function openForm(computer = null) {
     editMode = computer !== null;
     computerForm.reset();
@@ -134,6 +149,52 @@ function openForm(computer = null) {
     showScreen(formScreen);
 }
 
+// Заповнення списку комп'ютерів для бронювання
+function displayBookingComputers() {
+    bookingComputer.innerHTML = '<option value="">Оберіть комп\'ютер</option>';
+
+    computers.forEach(computer => {
+        const option = document.createElement("option");
+        option.value = computer.id;
+        option.textContent = computer.name;
+        bookingComputer.appendChild(option);
+    });
+}
+
+// Відкриття форми бронювання
+function openBookingForm() {
+    bookingForm.reset();
+    bookingMessage.textContent = "";
+
+    displayBookingComputers();
+
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    bookingDate.min = localDate;
+    bookingDate.value = localDate;
+
+    showScreen(bookingScreen);
+}
+
+// Перевірка даних бронювання
+function checkBooking(booking) {
+    if (!booking.computerId) {
+        return "Виберіть комп'ютер.";
+    }
+
+    const check = validateBooking(booking);
+
+    if (!check.isValid) {
+        return check.message;
+    }
+
+    return "";
+}
+
+// Перевірка зв'язку з програмою
 document.getElementById("pingButton").addEventListener("click", async () => {
     const result = document.getElementById("pingResult");
 
@@ -149,23 +210,39 @@ document.getElementById("pingButton").addEventListener("click", async () => {
     }
 });
 
+// Кнопка додавання комп'ютера
 document.getElementById("addButton").addEventListener("click", () => {
     selectedComputer = null;
     openForm();
 });
 
+// Кнопка відкриття бронювання
+document.getElementById("bookingButton").addEventListener("click", async () => {
+    await loadComputers();
+    openBookingForm();
+});
+
+// Повернення до списку
 document.getElementById("backButton").addEventListener("click", () => {
     showScreen(listScreen);
 });
 
+// Скасування форми комп'ютера
 document.getElementById("cancelButton").addEventListener("click", () => {
     showScreen(selectedComputer ? detailsScreen : listScreen);
 });
 
+// Скасування бронювання
+document.getElementById("cancelBookingButton").addEventListener("click", () => {
+    showScreen(listScreen);
+});
+
+// Редагування комп'ютера
 document.getElementById("editButton").addEventListener("click", () => {
     openForm(selectedComputer);
 });
 
+// Видалення комп'ютера
 document.getElementById("deleteButton").addEventListener("click", async () => {
     if (!selectedComputer) return;
 
@@ -188,6 +265,7 @@ document.getElementById("deleteButton").addEventListener("click", async () => {
     }
 });
 
+// Збереження комп'ютера
 computerForm.addEventListener("submit", async event => {
     event.preventDefault();
     showError("");
@@ -242,22 +320,73 @@ computerForm.addEventListener("submit", async event => {
     }
 });
 
-searchInput.addEventListener("input", displayComputers);
+// Створення бронювання
+bookingForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    bookingMessage.textContent = "";
 
-document.addEventListener("keydown", event => {
-    if (formScreen.classList.contains("hidden")) return;
+    const booking = {
+        computerId: Number(bookingComputer.value),
+        date: bookingDate.value,
+        time: bookingTime.value,
+        duration: Number(bookingDuration.value)
+    };
 
-    if (event.key === "Escape") {
-        showScreen(selectedComputer ? detailsScreen : listScreen);
+    const error = checkBooking(booking);
+
+    if (error) {
+        bookingMessage.textContent = error;
+        return;
     }
 
-    if (event.key === "Enter") {
-        if (event.target.tagName === "BUTTON") return;
-        if (event.target.tagName === "TEXTAREA" && event.shiftKey) return;
+    try {
+        const response = await window.api.bookingCreate(booking);
 
-        event.preventDefault();
-        computerForm.requestSubmit();
+        if (!response.ok) {
+            throw new Error(response.error);
+        }
+
+        bookingMessage.textContent =
+            "Бронювання успішно створено! Комп'ютер: " +
+            response.data.computerName +
+            ". Дата: " + response.data.date +
+            ", час: " + response.data.time +
+            ", тривалість: " + response.data.duration + " год.";
+
+        bookingForm.reset();
+
+    } catch (error) {
+        bookingMessage.textContent = "Помилка бронювання: " + error.message;
+        console.error(error);
     }
 });
 
+// Пошук комп'ютерів
+searchInput.addEventListener("input", displayComputers);
+
+// Клавіші Enter та Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        if (!bookingScreen.classList.contains("hidden")) {
+            showScreen(listScreen);
+            return;
+        }
+
+        if (!formScreen.classList.contains("hidden")) {
+            showScreen(selectedComputer ? detailsScreen : listScreen);
+        }
+    }
+
+    if (!formScreen.classList.contains("hidden")) {
+        if (event.key === "Enter") {
+            if (event.target.tagName === "BUTTON") return;
+            if (event.target.tagName === "TEXTAREA" && event.shiftKey) return;
+
+            event.preventDefault();
+            computerForm.requestSubmit();
+        }
+    }
+});
+
+// Початкове завантаження
 loadComputers();
