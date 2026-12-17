@@ -33,12 +33,10 @@ function handleRequest(channel, action) {
 }
 
 handleRequest("ping", () => "pong");
-
 handleRequest("items:list", () => db.list());
 handleRequest("items:create", (data) => db.create(data));
 handleRequest("items:update", (id, data) => db.update(id, data));
 handleRequest("items:delete", (id) => db.delete(id));
-
 handleRequest("history:list", () => db.historyList());
 handleRequest("history:create", (action, computer) =>
     db.historyCreate(action, computer)
@@ -48,10 +46,9 @@ app.whenReady().then(async () => {
     try {
         await db.connect();
         console.log("MongoDB connected successfully");
-
-        createWindow();
     } catch (error) {
         console.error("MongoDB connection error:", error);
-        app.quit();
     }
+
+    createWindow();
 });
