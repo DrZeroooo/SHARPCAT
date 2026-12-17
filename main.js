@@ -105,6 +105,32 @@ handleRequest("history:create", (action, computer) =>
 // Створення бронювання комп'ютера
 handleRequest("bookings:create", (data) => db.createBooking(data));
 
+// Робота магазину
+handleRequest("shop:list", () => db.shopList());
+handleRequest("shop:buy", (productId, quantity) =>
+    db.shopBuy(productId, quantity)
+);
+
+// Робота оренди обладнання
+handleRequest("rental:list", () => db.rentalList());
+handleRequest("rental:create", (itemId, quantity, days) =>
+    db.rentalCreate(itemId, quantity, days)
+);
+
+// Робота з ігровими сесіями
+handleRequest("sessions:list", () => db.sessionList());
+
+handleRequest("sessions:start", (computerId) =>
+    db.sessionStart(computerId)
+);
+
+handleRequest("sessions:end", (sessionId) =>
+    db.sessionEnd(sessionId)
+);
+
+// Отримання статистики клубу
+handleRequest("statistics:get", () => db.statisticsGet());
+
 // Підключення до бази даних та запуск програми
 app.whenReady().then(async () => {
     try {

@@ -1,8 +1,8 @@
 
 const { contextBridge, ipcRenderer } = require("electron");
 
-// Безпечний доступ інтерфейсу до функцій програми
 contextBridge.exposeInMainWorld("api", {
+    // Перевірка зв'язку
     ping: () => ipcRenderer.invoke("ping"),
 
     // Робота з комп'ютерами
@@ -16,6 +16,26 @@ contextBridge.exposeInMainWorld("api", {
     historyCreate: (action, computer) =>
         ipcRenderer.invoke("history:create", action, computer),
 
-    // Створення бронювання комп'ютера
-    bookingCreate: (data) => ipcRenderer.invoke("bookings:create", data)
+    // Бронювання
+    bookingCreate: (data) => ipcRenderer.invoke("bookings:create", data),
+
+    // Магазин
+    shopList: () => ipcRenderer.invoke("shop:list"),
+    shopBuy: (productId, quantity) =>
+        ipcRenderer.invoke("shop:buy", productId, quantity),
+
+    // Оренда обладнання
+    rentalList: () => ipcRenderer.invoke("rental:list"),
+    rentalCreate: (itemId, quantity, days) =>
+        ipcRenderer.invoke("rental:create", itemId, quantity, days),
+
+    // Ігрові сесії
+    sessionList: () => ipcRenderer.invoke("sessions:list"),
+    sessionStart: (computerId) =>
+        ipcRenderer.invoke("sessions:start", computerId),
+    sessionEnd: (sessionId) =>
+        ipcRenderer.invoke("sessions:end", sessionId),
+
+    // Статистика
+    statisticsGet: () => ipcRenderer.invoke("statistics:get")
 });

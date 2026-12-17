@@ -21,18 +21,25 @@
 
     <main class="container">
 
+        <!-- Головна навігація -->
+        <nav class="section-header">
+            <button id="computersButton">Комп'ютери</button>
+            <button id="bookingButton">Бронювання</button>
+            <button id="shopButton">Магазин</button>
+            <button id="rentalButton">Оренда</button>
+            <button id="sessionsButton">Ігрові сесії</button>
+            <button id="historyButton">Історія</button>
+            <button id="statisticsButton">Статистика</button>
+        </nav>
+
         <!-- Екран 1: Список комп'ютерів -->
         <section id="listScreen">
             <div class="section-header">
                 <h2>Ігрові комп'ютери</h2>
-                <div>
-                    <button id="bookingButton">Забронювати комп'ютер</button>
-                    <button id="addButton">+ Додати комп'ютер</button>
-                </div>
+                <button id="addButton">+ Додати комп'ютер</button>
             </div>
 
             <input type="text" id="searchInput" placeholder="Пошук комп'ютера...">
-
             <div id="computersList" class="computers-grid"></div>
         </section>
 
@@ -79,7 +86,7 @@
             </form>
         </section>
 
-        <!-- Екран 4: Бронювання комп'ютера -->
+        <!-- Екран 4: Бронювання -->
         <section id="bookingScreen" class="hidden">
             <h2>Бронювання комп'ютера</h2>
 
@@ -112,6 +119,80 @@
                 <button type="submit">Забронювати</button>
                 <button type="button" id="cancelBookingButton">Скасувати</button>
             </form>
+        </section>
+
+        <!-- Екран 5: Магазин -->
+        <section id="shopScreen" class="hidden">
+            <h2>Магазин SHARPCAT</h2>
+            <p>Оберіть товар та вкажіть кількість для покупки.</p>
+
+            <div id="shopList" class="computers-grid"></div>
+
+            <div class="computer-card" style="margin-top: 20px;">
+                <h3>Оформлення покупки</h3>
+
+                <label for="shopProduct">Товар</label>
+                <select id="shopProduct">
+                    <option value="">Оберіть товар</option>
+                </select>
+
+                <label for="shopQuantity">Кількість</label>
+                <input type="number" id="shopQuantity" min="1" value="1">
+
+                <p id="shopTotal">Сума: 0 грн</p>
+                <p id="shopMessage"></p>
+
+                <button type="button" id="shopBuyButton">Купити</button>
+            </div>
+        </section>
+
+        <!-- Екран 6: Оренда -->
+        <section id="rentalScreen" class="hidden">
+            <h2>Оренда обладнання SHARPCAT</h2>
+            <p>Оберіть обладнання та вкажіть термін оренди.</p>
+
+            <div id="rentalList" class="computers-grid"></div>
+
+            <div class="computer-card" style="margin-top: 20px;">
+                <h3>Оформлення оренди</h3>
+
+                <label for="rentalItem">Обладнання</label>
+                <select id="rentalItem">
+                    <option value="">Оберіть обладнання</option>
+                </select>
+
+                <label for="rentalQuantity">Кількість</label>
+                <input type="number" id="rentalQuantity" min="1" value="1">
+
+                <label for="rentalDays">Термін оренди (днів)</label>
+                <input type="number" id="rentalDays" min="1" max="30" value="1">
+
+                <p id="rentalTotal">Сума: 0 грн</p>
+                <p id="rentalMessage"></p>
+
+                <button type="button" id="rentalCreateButton">
+                    Оформити оренду
+                </button>
+            </div>
+        </section>
+
+        <!-- Екран 7: Ігрові сесії -->
+        <section id="sessionsScreen" class="hidden">
+            <h2>Ігрові сесії</h2>
+            <p>Запуск, завершення та облік ігрового часу.</p>
+            <div id="sessionsList"></div>
+        </section>
+
+        <!-- Екран 8: Історія -->
+        <section id="historyScreen" class="hidden">
+            <h2>Історія операцій</h2>
+            <div id="historyList"></div>
+        </section>
+
+        <!-- Екран 9: Статистика -->
+        <section id="statisticsScreen" class="hidden">
+            <h2>Статистика клубу</h2>
+            <div id="statisticsContent"></div>
         </section>
 
     </main>
