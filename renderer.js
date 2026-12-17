@@ -364,8 +364,21 @@ bookingForm.addEventListener("submit", async event => {
 // Пошук комп'ютерів
 searchInput.addEventListener("input", displayComputers);
 
-// Клавіші Enter та Escape
+// Клавіші Enter, Escape та Ctrl + N
 document.addEventListener("keydown", event => {
+    // Відкриття форми додавання комп'ютера
+    if (event.ctrlKey && event.key.toLowerCase() === "n") {
+        event.preventDefault();
+
+        if (bookingScreen.classList.contains("hidden")) {
+            selectedComputer = null;
+            openForm();
+        }
+
+        return;
+    }
+
+    // Закриття поточного екрана
     if (event.key === "Escape") {
         if (!bookingScreen.classList.contains("hidden")) {
             showScreen(listScreen);
@@ -377,6 +390,7 @@ document.addEventListener("keydown", event => {
         }
     }
 
+    // Підтвердження форми клавішею Enter
     if (!formScreen.classList.contains("hidden")) {
         if (event.key === "Enter") {
             if (event.target.tagName === "BUTTON") return;
